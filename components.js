@@ -18,7 +18,7 @@ const IMG_DIMS = {
   "assets/jcard-signature.jpg": [900, 745],
   "assets/moment-basel-art.jpg": [1600, 1200], "assets/moment-engadin-light.jpg": [1400, 933],
   "assets/moment-lake-boat.jpg": [1500, 1000], "assets/moment-makers-kitchen.jpg": [1600, 1200],
-  "assets/moment-oberalp.jpg": [1400, 933], "assets/moment-rhaetian-rail.jpg": [1400, 933],
+  "assets/moment-oberalp.jpg": [1400, 933], "assets/about-planning.jpg": [1448, 1086], "assets/moment-rhaetian-rail.jpg": [1400, 933],
   "assets/moment-rhine-ebike.jpg": [1600, 1200]
 };
 function photoSet(src, maxW) {

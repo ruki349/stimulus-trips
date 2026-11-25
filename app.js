@@ -52,7 +52,7 @@ const META = {
   signature: ["Signature — A journey written with you | Stimulus Trips", "A Swiss journey designed entirely around your interests, your people and your reason for travelling.", "assets/journeys-signature.jpg"],
   experiences: ["Day experiences in Zurich and beyond | Stimulus Trips", "One day, curated. Swiss wine and cheese, a chef's table, Lucerne and Rigi, Appenzell and more, shaped by people who know Switzerland from within.", "assets/signature-hero.jpg"],
   experience: ["Swiss Wine & Cheese in Zurich | Stimulus Trips", "Three hours in Zurich's old town with a sommelier: five Swiss wines and the cheeses they belong with. Price and availability on request.", "assets/signature-hero.jpg"],
-  about: ["About Stimulus — A network of people | Stimulus Trips", "We connect remarkable people to create remarkable journeys through Switzerland.", "assets/moment-oberalp.jpg"],
+  about: ["About Stimulus — A network of people | Stimulus Trips", "We connect remarkable people to create remarkable journeys through Switzerland.", "assets/about-planning.jpg"],
   contact: ["Contact | Stimulus Trips", "Talk to Stimulus Trips: hi@stimulustrips.com or WhatsApp +41 76 237 33 74.", "assets/signature-hero.jpg"],
   legal: ["Legal notice | Stimulus Trips", "Legal notice for stimulustrips.com: Stimulus Trips, sole proprietorship of Alejandro Ruiz Kissling, Zürich, Switzerland.", "assets/signature-hero.jpg"],
   privacy: ["Privacy policy | Stimulus Trips", "How Stimulus Trips handles personal data sent through this website, under the Swiss Federal Act on Data Protection (FADP).", "assets/signature-hero.jpg"],

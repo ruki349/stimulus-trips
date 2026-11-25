@@ -90,7 +90,7 @@ function AboutPage({ c, onNav }) {
       React.createElement("h2", { className: "ab-proof-title" }, "We go there before we send you there"),
       React.createElement("p", { className: "ab-proof-lead" }, "Stimulus learns the country by moving through it \u2014 season by season, and always with the right people alongside us."),
       React.createElement(Reveal, { as: "figure", className: "ab-figure" },
-        React.createElement("div", { className: "ab-figure-img" }, React.createElement("img", Object.assign(imgAttrs("assets/moment-oberalp.jpg", 1600, "(max-width: 1200px) 100vw, 1120px"), { alt: "", loading: "lazy" })))),
+        React.createElement("div", { className: "ab-figure-img" }, React.createElement("img", Object.assign(imgAttrs("assets/about-planning.jpg", 1600, "(max-width: 1200px) 100vw, 1120px"), { alt: "Alex Ruiz planning a route on a Swiss map", loading: "lazy", style: { objectPosition: "50% 42%" } })))),
       React.createElement("div", { className: "ab-steps" }, ABOUT_STEPS.map(([n, name, text]) => React.createElement(Reveal, { key: n, className: "ab-step" },
         React.createElement("div", { className: "ab-step-num" }, n),
         React.createElement("h3", { className: "ab-step-name" }, name),
