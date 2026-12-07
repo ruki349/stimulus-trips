@@ -691,7 +691,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 40px 24px; }
 .ex-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ex-card { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--surface); min-width: 0; }
-.ex-card-ph { height: 240px; }
+.ex-card-ph { aspect-ratio: 4 / 3; height: auto; }
+.ex-img { overflow: hidden; background: var(--paper-deep); }
+.ex-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ex-card-body { padding: 22px 24px 28px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1; }
 .ex-card-body .ex-lbl { color: var(--fg-2); }
 .ex-card-line { margin: 0; font-size: 16px; line-height: 1.65; flex-grow: 1; }
@@ -748,7 +750,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .ex-facts-note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--fg-2); }
 .ex-others { background: var(--paper-cool); border-top: 1px solid var(--line); }
 .ex-others > .st-wrap { padding-top: clamp(64px, 8vw, 88px); padding-bottom: clamp(64px, 8vw, 88px); display: flex; flex-direction: column; gap: 40px; }
-.ex-others .ex-card-ph { height: 200px; }
+.ex-others .ex-card-ph { height: auto; }
 
 /* Home: The Chef Series */
 .ex-chef { background: var(--espresso); color: var(--fg-on-dark); scroll-margin-top: 80px; border-bottom: 1px solid rgba(246,241,232,0.12); }

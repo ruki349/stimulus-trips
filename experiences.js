@@ -4,7 +4,7 @@ const EXPERIENCES = [
   { id: "swiss-wine-cheese", label: "Zurich · 3 hours", name: "Swiss Wine & Cheese",
     line: "Five Swiss wines, chosen by a sommelier, between the lanes of the old town.",
     meta: "Small group or private · All year",
-    photo: "Photograph to come: a glass poured at a wine-bar counter, old town, evening light.", detail: true },
+    photo: "Photograph to come: a glass poured at a wine-bar counter, old town, evening light.", img: "assets/exp/swiss-wine-cheese-temp.jpg", alt: "Swiss wine poured beside a board of Alpine cheeses", detail: true },
   { id: "chef-series", label: "Zurich · Evening", name: "The Chef Series",
     line: "Every edition, one chef opens their city. Then we sit down at their table.",
     meta: "By edition · First edition spring 2027",
@@ -12,23 +12,23 @@ const EXPERIENCES = [
   { id: "lucerne-rigi", label: "From Zurich · Full day", name: "Lucerne & Rigi",
     line: "Arrive by water, leave by rail. A day on the lake that ends above it.",
     meta: "Private · April to October",
-    photo: "Photograph to come: a lake boat arriving at Vitznau, travellers on deck." },
+    photo: "Photograph to come: a lake boat arriving at Vitznau, travellers on deck.", img: "assets/exp/lucerne-rigi-temp.jpg", alt: "A paddle steamer on Lake Lucerne below the mountains" },
   { id: "appenzell", label: "From Zurich · Full day", name: "Appenzell",
     line: "Painted houses, green hills and a corner of Switzerland that kept its own rhythm.",
     meta: "Private · May to October",
-    photo: "Photograph to come: walkers small on an Alpstein ridge." },
+    photo: "Photograph to come: walkers small on an Alpstein ridge.", img: "assets/exp/appenzell-temp.jpg", alt: "Painted house facades below the Alpstein" },
   { id: "wine-villages", label: "Lake Zurich · Half day", name: "The Wine Villages",
     line: "Half an hour from the city, the shore turns to vineyards. You reach them by boat.",
     meta: "Small group or private · April to October",
-    photo: "Photograph to come: vines above the lake, a boat passing below." },
+    photo: "Photograph to come: vines above the lake, a boat passing below.", img: "assets/exp/wine-villages.jpg", alt: "A paddle steamer on Lake Zurich" },
   { id: "rhine", label: "From Zurich · Full day", name: "The Rhine",
     line: "From the falls to a painted medieval town, ending among Pinot Noir vines.",
     meta: "Private · April to October",
-    photo: "Photograph to come: the Rhine at Stein am Rhein, early morning." },
+    photo: "Photograph to come: the Rhine at Stein am Rhein, early morning.", img: "assets/exp/rhine-temp.jpg", alt: "The Rhine Falls" },
   { id: "neutral-ground", label: "Zurich · 2.5 hours", name: "Neutral Ground",
     line: "Zurich, money and the war. Walk the streets and hear what neutrality really meant.",
     meta: "Small group or private · All year",
-    photo: "Photograph to come: Paradeplatz in winter light, people crossing." }
+    photo: "Photograph to come: Paradeplatz in winter light, people crossing.", img: "assets/exp/neutral-ground-temp.jpg", alt: "A Swiss flag on a historic facade in Zurich" }
 ];
 const EXP_NOT_SURE = "Not sure yet";
 
@@ -74,7 +74,10 @@ async function postNetlifyForm(form) {
   return fd;
 }
 
-function ExpPhoto({ text, className = "", style }) {
+/* Images marked -temp are provisional (AI-generated details); replace with real photographs. */
+function ExpPhoto({ text, img, alt, className = "", style, maxW = 900, sizes = "(max-width: 560px) 100vw, 25vw" }) {
+  if (img) return React.createElement("div", { className: "ex-img " + className, style },
+    React.createElement("img", Object.assign(imgAttrs(img, maxW, sizes), { alt: alt || "", loading: "lazy" })));
   return React.createElement("div", { className: "ex-ph " + className, style, role: "img", "aria-label": text }, text);
 }
 
@@ -82,7 +85,7 @@ function ExperienceCard({ e, onNav }) {
   const go = ev => { ev.preventDefault(); e.detail ? onNav("experience", e.id) : onNav("experiences", e.id); };
   const href = e.detail ? "/experiences/" + e.id : "/experiences?experience=" + e.id + "#plan";
   return React.createElement("article", { className: "ex-card" },
-    React.createElement(ExpPhoto, { text: e.photo, className: "ex-card-ph" }),
+    React.createElement(ExpPhoto, { text: e.photo, img: e.img, alt: e.alt, className: "ex-card-ph" }),
     React.createElement("div", { className: "ex-card-body" },
       React.createElement("p", { className: "ex-lbl" }, e.label),
       React.createElement("h3", { className: "ex-d4" }, e.name),
@@ -192,7 +195,7 @@ function ExperiencesPage({ onNav, preset }) {
 function ExperienceDetailPage({ onNav }) {
   const d = WINE_CHEESE;
   return React.createElement(React.Fragment, null,
-    React.createElement(ExpPhoto, { text: d.photo, className: "ex-detail-ph" }),
+    React.createElement(ExpPhoto, { text: d.photo, img: "assets/exp/swiss-wine-cheese-temp.jpg", alt: "Swiss wine poured beside a board of Alpine cheeses", className: "ex-detail-ph", maxW: 1600, sizes: "100vw" }),
     React.createElement("section", { className: "ex-detail" }, React.createElement("div", { className: "st-wrap ex-detail-in" },
       React.createElement("div", { className: "ex-detail-main" },
         React.createElement("a", { className: "ex-lbl ex-fg2 ex-crumb", href: "/experiences", onClick: e => { e.preventDefault(); onNav("experiences"); } }, d.crumb),
