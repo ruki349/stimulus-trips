@@ -24,7 +24,7 @@ const EXPERIENCES = [
   { id: "rhine", label: "From Zurich · Full day", name: "The Rhine",
     line: "From the falls to a painted medieval town, ending among Pinot Noir vines.",
     meta: "Private · April to October",
-    photo: "Photograph to come: the Rhine at Stein am Rhein, early morning.", img: "assets/exp/rhine-3x2-temp.jpg", alt: "The Rhine Falls" },
+    photo: "Photograph to come: the Rhine at Stein am Rhein, early morning.", img: "assets/exp/rhine-falls-temp.jpg", alt: "The Rhine Falls" },
   { id: "neutral-ground", label: "Zurich · 2.5 hours", name: "Neutral Ground",
     line: "Zurich, money and the war. Walk the streets and hear what neutrality really meant.",
     meta: "Small group or private · All year",
