@@ -231,7 +231,11 @@ function ExperiencesPage({ onNav, preset }) {
     ["03", "You live it", "We meet you where the day begins. We take care of the rest."]
   ];
   return React.createElement(React.Fragment, null,
-    React.createElement("section", { className: "ex-hero" }, React.createElement("div", { className: "st-wrap ex-hero-in" },
+    React.createElement("section", { className: "ex-hero has-photo" },
+      React.createElement("div", { className: "ex-hero-photo" },
+        React.createElement("img", Object.assign(imgAttrs("assets/experiences-hero-fondue.jpg", 1440, "100vw"), { alt: "Fondue and white wine at a window table in Zurich", fetchpriority: "high" }))),
+      React.createElement("div", { className: "ex-hero-scrim" }),
+      React.createElement("div", { className: "st-wrap ex-hero-in" },
       React.createElement("p", { className: "ex-lbl ex-on-dark-65" }, "Day experiences · Zurich and beyond"),
       React.createElement("h1", { className: "ex-d1" }, "One day. Curated."),
       React.createElement("p", { className: "ex-hero-lead" }, "A few hours or a full day, shaped by the people who know Switzerland from within. A sommelier, a chef, a host on the mountain. We plan the day. You live it."),
