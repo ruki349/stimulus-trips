@@ -73,8 +73,16 @@ function App() {
     season = seasonFor(view, id, season);
     setRoute({ view, id, season });
     window.history.pushState({ view, id, season }, "", pathFor(view, id, season));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    toTop.current = true;
   };
+  /* New page always opens at the top. Instant, after the new view has rendered:
+     a smooth scroll started before the swap got cut off on long pages (iOS). */
+  const toTop = React.useRef(false);
+  React.useLayoutEffect(() => {
+    if (!toTop.current) return;
+    toTop.current = false;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [route]);
   React.useEffect(() => {
     const onPop = () => setRoute(parsePath(window.location.pathname, window.location.search));
     window.addEventListener("popstate", onPop);
