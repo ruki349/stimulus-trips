@@ -4,7 +4,7 @@ const EXPERIENCES = [
   { id: "swiss-wine-cheese", label: "Zurich · 3 hours", name: "Swiss Wine & Cheese",
     line: "Five Swiss wines, chosen by a sommelier, between the lanes of the old town.",
     meta: "Small group or private · All year",
-    photo: "Photograph to come: a glass poured at a wine-bar counter, old town, evening light.", img: "assets/exp/swiss-wine-cheese-temp.jpg", alt: "Swiss wine poured beside a board of Alpine cheeses", detail: true },
+    photo: "Photograph to come: a glass poured at a wine-bar counter, old town, evening light.", img: "assets/exp/swiss-wine-cheese-3x2-temp.jpg", alt: "Swiss wine poured beside a board of Alpine cheeses" },
   { id: "chef-series", label: "Zurich · Evening", name: "The Chef Series",
     line: "Every edition, one chef opens their city. Then we sit down at their table.",
     meta: "By edition · First edition spring 2027",
@@ -12,46 +12,108 @@ const EXPERIENCES = [
   { id: "lucerne-rigi", label: "From Zurich · Full day", name: "Lucerne & Rigi",
     line: "Arrive by water, leave by rail. A day on the lake that ends above it.",
     meta: "Private · April to October",
-    photo: "Photograph to come: a lake boat arriving at Vitznau, travellers on deck.", img: "assets/exp/lucerne-rigi-temp.jpg", alt: "A paddle steamer on Lake Lucerne below the mountains" },
+    photo: "Photograph to come: a lake boat arriving at Vitznau, travellers on deck.", img: "assets/exp/lucerne-rigi-3x2-temp.jpg", alt: "A paddle steamer on Lake Lucerne below the mountains" },
   { id: "appenzell", label: "From Zurich · Full day", name: "Appenzell",
     line: "Painted houses, green hills and a corner of Switzerland that kept its own rhythm.",
     meta: "Private · May to October",
-    photo: "Photograph to come: walkers small on an Alpstein ridge.", img: "assets/exp/appenzell-temp.jpg", alt: "Painted house facades below the Alpstein" },
+    photo: "Photograph to come: walkers small on an Alpstein ridge.", img: "assets/exp/appenzell-3x2-temp.jpg", alt: "Painted house facades below the Alpstein" },
   { id: "wine-villages", label: "Lake Zurich · Half day", name: "The Wine Villages",
     line: "Half an hour from the city, the shore turns to vineyards. You reach them by boat.",
     meta: "Small group or private · April to October",
-    photo: "Photograph to come: vines above the lake, a boat passing below.", img: "assets/exp/wine-villages.jpg", alt: "A paddle steamer on Lake Zurich" },
+    photo: "Photograph to come: vines above the lake, a boat passing below.", img: "assets/exp/wine-villages-3x2-temp.jpg", alt: "Terraced vineyards above Lake Zurich" },
   { id: "rhine", label: "From Zurich · Full day", name: "The Rhine",
     line: "From the falls to a painted medieval town, ending among Pinot Noir vines.",
     meta: "Private · April to October",
-    photo: "Photograph to come: the Rhine at Stein am Rhein, early morning.", img: "assets/exp/rhine-temp.jpg", alt: "The Rhine Falls" },
+    photo: "Photograph to come: the Rhine at Stein am Rhein, early morning.", img: "assets/exp/rhine-3x2-temp.jpg", alt: "The Rhine Falls" },
   { id: "neutral-ground", label: "Zurich · 2.5 hours", name: "Neutral Ground",
     line: "Zurich, money and the war. Walk the streets and hear what neutrality really meant.",
     meta: "Small group or private · All year",
-    photo: "Photograph to come: Paradeplatz in winter light, people crossing.", img: "assets/exp/neutral-ground-temp.jpg", alt: "A Swiss flag on a historic facade in Zurich" }
+    photo: "Photograph to come: Paradeplatz in winter light, people crossing.", img: "assets/exp/neutral-ground-3x2-temp.jpg", alt: "A Swiss flag on a historic facade in Zurich" }
 ];
 const EXP_NOT_SURE = "Not sure yet";
 
-const WINE_CHEESE = {
-  crumb: "Experiences / Zurich · 3 hours",
-  title: "Swiss Wine & Cheese",
-  lead: "Switzerland drinks almost all the wine it makes. Few visitors ever taste it. Walk the old town with a sommelier, stop where the locals buy, and taste five Swiss wines beside the cheeses they belong with.",
-  photo: "Photograph to come (landscape and portrait crop): the sommelier pouring at a wine-bar counter in the old town, guests mid-conversation, natural evening light.",
-  steps: [
-    "Meet in the old town. A first glass, and the map of a wine country most people never hear about.",
-    "Through the lanes to a cheese counter. Alpine cheeses, aged and young, and why they matter to the glass.",
-    "A wine bar for the rest of the flight: Chasselas, Pinot Noir and one grape you will not find outside Switzerland."
-  ],
-  voice: "You will taste a country, one glass at a time.",
-  facts: [
-    ["Format", "Small group, up to 8, or private"],
-    ["Duration", "About 3 hours"],
-    ["Season", "All year"],
-    ["Languages", "English, German, Spanish"],
-    ["Included", "Five Swiss wines, the cheese pairing, a sommelier with you throughout"]
-  ],
-  others: ["wine-villages", "chef-series", "neutral-ground"]
+/* Detail pages (/experiences/<id>): kept short — lead, three moments, the facts, one action. */
+const DETAILS = {
+  "swiss-wine-cheese": {
+    lead: "Switzerland drinks almost all the wine it makes. Few visitors ever taste it. Walk the old town with a sommelier, stop where the locals buy, and taste five Swiss wines beside the cheeses they belong with.",
+    steps: [
+      "Meet in the old town. A first glass, and the map of a wine country most people never hear about.",
+      "Through the lanes to a cheese counter. Alpine cheeses, aged and young, and why they matter to the glass.",
+      "A wine bar for the rest of the flight: Chasselas, Pinot Noir and one grape you will not find outside Switzerland."
+    ],
+    voice: "You will taste a country, one glass at a time.",
+    facts: [["Format", "Small group, up to 8, or private"], ["Duration", "About 3 hours"], ["Season", "All year"], ["Languages", "English, German, Spanish"], ["Included", "Five Swiss wines, the cheese pairing, a sommelier with you throughout"]]
+  },
+  "chef-series": {
+    lead: "Every edition, one chef opens their Zurich: the market stall, the producer, the bar they trust. Then we sit down at their table, with Swiss wines chosen by our sommelier.",
+    stepsLabel: "How an edition works",
+    steps: [
+      "Late afternoon with the chef in their part of the city: a market, a producer, a place they buy from.",
+      "A glass on the way, somewhere the chef chose.",
+      "Dinner at their table, with the wines paired by our sommelier."
+    ],
+    voice: "One chef. One city. One table.",
+    facts: [["Format", "Small group, up to 12 guests"], ["Duration", "About 4 hours"], ["Season", "By edition. First edition spring 2027"], ["Languages", "English, German, Spanish"], ["Included", "The walk with the chef, dinner, wine pairing"]],
+    note: "Each edition is announced to the list first. Price on request.",
+    waitlist: true
+  },
+  "lucerne-rigi": {
+    lead: "Lucerne is where most visitors stop. We keep going: across the lake by boat to the foot of the Rigi, up Europe's oldest mountain railway, and a last look back over the water you just crossed.",
+    steps: [
+      "Train from Zurich to Lucerne, and a morning walk through the old town and across the covered bridges.",
+      "On the lake by boat to Vitznau, the slow way into the mountains.",
+      "Up the Rigi by cog railway. Time at the top, then down and back to Zurich by evening."
+    ],
+    voice: "Arrive by water. Leave by rail.",
+    facts: [["Format", "Private"], ["Duration", "Full day, about 10 hours from Zurich"], ["Season", "April to October"], ["Languages", "English, German, Spanish"], ["Included", "A host with you throughout, the planning of the day"], ["On request", "Rail, boat and mountain tickets; lunch"]]
+  },
+  "appenzell": {
+    lead: "Painted houses, green hills and a corner of Switzerland that kept its own rhythm. A day in the village and above it, with time to meet the people who still work the land.",
+    steps: [
+      "Train from Zurich through the hills of eastern Switzerland. A morning in the village: the painted facades and the main street.",
+      "Up into the Alpstein for a walk on the high pastures, at a pace that suits the group.",
+      "An afternoon with local producers where the season allows: cheese, bread or Alpenbitter. Back to Zurich in the evening."
+    ],
+    voice: "A corner of Switzerland that never hurried.",
+    facts: [["Format", "Private"], ["Duration", "Full day, about 10 hours from Zurich"], ["Season", "May to October"], ["Languages", "English, German, Spanish"], ["Included", "A host with you throughout, the planning of the day"], ["On request", "Rail and cable car tickets; lunch; producer visits"]]
+  },
+  "wine-villages": {
+    lead: "Half an hour from the city, the shore turns to vineyards. Most visitors never know Zurich makes wine. Reach the villages by boat, walk up through the vines and taste what grows on the slope.",
+    steps: [
+      "Board the lake boat in Zurich and watch the city give way to the shore.",
+      "Step off in a wine village and walk up through the vineyards above the water.",
+      "A tasting in the vineyards: Räuschling, the grape this lake is known for, and Pinot Noir. Back by boat or train."
+    ],
+    voice: "The city ends. The vines begin.",
+    facts: [["Format", "Small group, up to 8, or private"], ["Duration", "About 4 to 5 hours"], ["Season", "April to October"], ["Languages", "English, German, Spanish"], ["Included", "A sommelier with you throughout, the wine tasting"], ["On request", "Boat and train tickets; food with the wines"]]
+  },
+  "rhine": {
+    lead: "From the Rhine Falls to a painted medieval town, ending among Pinot Noir vines. One river, three faces of northern Switzerland.",
+    steps: [
+      "Morning at the Rhine Falls, close enough to feel the spray.",
+      "Upriver to Stein am Rhein: painted facades, a quiet square and lunch by the water.",
+      "Into the Schaffhausen wine country for a late-afternoon glass among the vines. Back to Zurich in the evening."
+    ],
+    voice: "One river. Three Switzerlands.",
+    facts: [["Format", "Private"], ["Duration", "Full day, about 9 hours from Zurich"], ["Season", "April to October"], ["Languages", "English, German, Spanish"], ["Included", "A host with you throughout, the planning of the day"], ["On request", "Rail and boat tickets; lunch; the wine tasting"]]
+  },
+  "neutral-ground": {
+    lead: "Zurich, money and the Second World War. A walk through the banking district and the old town, and the stories behind the facades: refugees, gold, spies and what neutrality really meant.",
+    stepsLabel: "The walk",
+    steps: [
+      "Start on Paradeplatz, at the heart of Swiss banking, and what the banks did between 1939 and 1945.",
+      "Into the old town: the refugees who arrived, the ones turned away, and the people who helped.",
+      "End by the river with the questions Switzerland still asks itself about those years."
+    ],
+    voice: "Neutral was never the same as untouched.",
+    facts: [["Format", "Small group, up to 10, or private"], ["Duration", "About 2.5 hours, on foot"], ["Season", "All year"], ["Languages", "English, German, Spanish"], ["Included", "A guide with you throughout"]]
+  }
 };
+function expMeta(id) {
+  const e = expById(id), d = DETAILS[id];
+  if (!e || !d) return null;
+  return [e.name + " · Day experience | Stimulus Trips", d.lead, e.img || "assets/signature-hero.jpg"];
+}
 
 const CHEF_SERIES = {
   label: "New · Zurich · By edition",
@@ -74,7 +136,7 @@ async function postNetlifyForm(form) {
   return fd;
 }
 
-/* Images marked -temp are provisional (AI-generated details); replace with real photographs. */
+/* Images marked -temp are provisional (AI-generated); replace with real photographs. */
 function ExpPhoto({ text, img, alt, className = "", style, maxW = 900, sizes = "(max-width: 560px) 100vw, 25vw" }) {
   if (img) return React.createElement("div", { className: "ex-img " + className, style },
     React.createElement("img", Object.assign(imgAttrs(img, maxW, sizes), { alt: alt || "", loading: "lazy" })));
@@ -82,8 +144,8 @@ function ExpPhoto({ text, img, alt, className = "", style, maxW = 900, sizes = "
 }
 
 function ExperienceCard({ e, onNav }) {
-  const go = ev => { ev.preventDefault(); e.detail ? onNav("experience", e.id) : onNav("experiences", e.id); };
-  const href = e.detail ? "/experiences/" + e.id : "/experiences?experience=" + e.id + "#plan";
+  const go = ev => { ev.preventDefault(); onNav("experience", e.id); };
+  const href = "/experiences/" + e.id;
   return React.createElement("article", { className: "ex-card" },
     React.createElement(ExpPhoto, { text: e.photo, img: e.img, alt: e.alt, className: "ex-card-ph" }),
     React.createElement("div", { className: "ex-card-body" },
@@ -192,16 +254,19 @@ function ExperiencesPage({ onNav, preset }) {
     React.createElement(ExperienceForm, { preset }));
 }
 
-function ExperienceDetailPage({ onNav }) {
-  const d = WINE_CHEESE;
+function ExperienceDetailPage({ onNav, id }) {
+  const e = expById(id) || EXPERIENCES[0];
+  const d = DETAILS[e.id];
+  const toPlan = () => onNav("experiences", e.id);
+  const toList = () => { onNav("home"); setTimeout(() => { const el = document.getElementById("chef-series"); el && el.scrollIntoView({ behavior: "smooth" }); }, 400); };
   return React.createElement(React.Fragment, null,
-    React.createElement(ExpPhoto, { text: d.photo, img: "assets/exp/swiss-wine-cheese-temp.jpg", alt: "Swiss wine poured beside a board of Alpine cheeses", className: "ex-detail-ph", maxW: 1600, sizes: "100vw" }),
+    React.createElement(ExpPhoto, { text: e.photo, img: e.img, alt: e.alt, className: "ex-detail-ph", maxW: 1600, sizes: "100vw" }),
     React.createElement("section", { className: "ex-detail" }, React.createElement("div", { className: "st-wrap ex-detail-in" },
       React.createElement("div", { className: "ex-detail-main" },
-        React.createElement("a", { className: "ex-lbl ex-fg2 ex-crumb", href: "/experiences", onClick: e => { e.preventDefault(); onNav("experiences"); } }, d.crumb),
-        React.createElement("h1", { className: "ex-d1 ex-detail-title" }, d.title),
+        React.createElement("a", { className: "ex-lbl ex-fg2 ex-crumb", href: "/experiences", onClick: ev => { ev.preventDefault(); onNav("experiences"); } }, "Experiences / " + e.label),
+        React.createElement("h1", { className: "ex-d1 ex-detail-title" }, e.name),
         React.createElement("p", { className: "ex-detail-lead" }, d.lead),
-        React.createElement("h2", { className: "ex-lbl ex-fg2 ex-day-h" }, "The day"),
+        React.createElement("h2", { className: "ex-lbl ex-fg2 ex-day-h" }, d.stepsLabel || "The day"),
         React.createElement("ol", { className: "ex-day" }, d.steps.map((s, i) => React.createElement("li", { key: i },
           React.createElement("span", { className: "ex-num" }, "0" + (i + 1)), React.createElement("p", null, s)))),
         React.createElement("p", { className: "ex-voice ex-voice-lg" }, d.voice)),
@@ -209,11 +274,11 @@ function ExperienceDetailPage({ onNav }) {
         React.createElement("p", { className: "ex-lbl ex-fg2" }, "The facts"),
         React.createElement("dl", null, d.facts.map(([k, v]) => React.createElement("div", { key: k, className: "ex-fact" },
           React.createElement("dt", null, k), React.createElement("dd", null, v)))),
-        React.createElement("p", { className: "ex-facts-note" }, "Price and availability on request. We come back to you personally within 24 hours."),
-        React.createElement("div", null, React.createElement(Button, { variant: "lime", onClick: () => onNav("experiences", "swiss-wine-cheese") }, "Plan this day →"))))),
-    React.createElement("section", { className: "ex-others" }, React.createElement("div", { className: "st-wrap" },
-      React.createElement("h2", { className: "ex-d3" }, "Other days in Zurich"),
-      React.createElement("div", { className: "ex-grid ex-grid-3" }, d.others.map(id => { const e = expById(id); return React.createElement(ExperienceCard, { key: id, e: Object.assign({}, e, { line: null, meta: null }), onNav }); })))));
+        React.createElement("p", { className: "ex-facts-note" }, d.note || "Price and availability on request. We come back to you personally within 24 hours."),
+        React.createElement("div", null, d.waitlist
+          ? React.createElement(Button, { variant: "lime", onClick: toList }, "Join the list →")
+          : React.createElement(Button, { variant: "lime", onClick: toPlan }, "Plan this day →")),
+        React.createElement("a", { className: "st-tlink ex-back", href: "/experiences", onClick: ev => { ev.preventDefault(); onNav("experiences"); } }, "All experiences")))));
 }
 
 function ChefSeriesSection() {
@@ -261,7 +326,11 @@ function ChefNotice({ view, onNav }) {
   const [formVisible, setFormVisible] = React.useState(false);
   const hiddenHere = ["experiences", "experience", "plan", "legal", "privacy"].indexOf(view) > -1;
   React.useEffect(() => {
-    const onScroll = () => setPast(window.scrollY > window.innerHeight * 0.75);
+    /* Appears only once half of the page has been scrolled. */
+    const onScroll = () => {
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      setPast(range > 0 && window.scrollY >= range * 0.5);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -273,7 +342,12 @@ function ChefNotice({ view, onNav }) {
     io.observe(el);
     return () => io.disconnect();
   }, [view]);
-  if (closed || hiddenHere || !past || formVisible) return null;
+  const shown = !(closed || hiddenHere || !past || formVisible);
+  React.useEffect(() => {
+    document.documentElement.classList.toggle("chef-notice-on", shown);
+    return () => document.documentElement.classList.remove("chef-notice-on");
+  }, [shown]);
+  if (!shown) return null;
   const close = () => {
     try { window.localStorage.setItem(CHEF_NOTICE_KEY, "1"); } catch (e) {}
     setClosed(true);
@@ -284,14 +358,22 @@ function ChefNotice({ view, onNav }) {
     if (view !== "home") onNav("home");
     setTimeout(() => { const el = document.getElementById("chef-series"); el && el.scrollIntoView({ behavior: "smooth" }); }, view === "home" ? 0 : 400);
   };
+  const closeIcon = React.createElement("svg", { "aria-hidden": "true", width: 16, height: 16, viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" }, React.createElement("path", { d: "M3 3l10 10M13 3L3 13" }));
   return React.createElement("aside", { className: "ex-notice", "aria-label": "The Chef Series" },
-    React.createElement("div", { className: "ex-notice-top" },
-      React.createElement("p", { className: "ex-lbl ex-on-dark-65" }, "New in Zurich"),
-      React.createElement("button", { type: "button", className: "ex-notice-close", "aria-label": "Close", onClick: close },
-        React.createElement("svg", { "aria-hidden": "true", width: 16, height: 16, viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" }, React.createElement("path", { d: "M3 3l10 10M13 3L3 13" })))),
-    React.createElement("p", { className: "ex-notice-title" }, "The Chef Series"),
-    React.createElement("p", { className: "ex-notice-text" }, "One chef opens their city. First edition spring 2027."),
-    React.createElement("a", { href: "/#chef-series", className: "ex-notice-link", onClick: join }, "Join the list →"));
+    /* Desktop: small card */
+    React.createElement("div", { className: "ex-notice-card" },
+      React.createElement("div", { className: "ex-notice-top" },
+        React.createElement("p", { className: "ex-lbl ex-on-dark-65" }, "New in Zurich"),
+        React.createElement("button", { type: "button", className: "ex-notice-close", "aria-label": "Close", onClick: close }, closeIcon)),
+      React.createElement("p", { className: "ex-notice-title" }, "The Chef Series"),
+      React.createElement("p", { className: "ex-notice-text" }, "One chef opens their city. First edition spring 2027."),
+      React.createElement("a", { href: "/#chef-series", className: "ex-notice-link", onClick: join }, "Join the list \u2192")),
+    /* Mobile: one-line bottom bar */
+    React.createElement("div", { className: "ex-notice-bar" },
+      React.createElement("a", { href: "/#chef-series", className: "ex-notice-bar-link", onClick: join },
+        React.createElement("span", { className: "ex-notice-bar-name" }, "The Chef Series"), " \u00B7 ",
+        React.createElement("span", { className: "ex-notice-bar-cta" }, "Join the list")),
+      React.createElement("button", { type: "button", className: "ex-notice-close", "aria-label": "Close", onClick: close }, closeIcon)));
 }
 
-Object.assign(window, { EXPERIENCES, ExperiencesPage, ExperienceDetailPage, ChefSeriesSection, ChefNotice });
+Object.assign(window, { expMeta, EXPERIENCES, ExperiencesPage, ExperienceDetailPage, ChefSeriesSection, ChefNotice });

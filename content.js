@@ -122,7 +122,7 @@ const COPY = {
   heroLead: "Curated journeys shaped by locals. Discover Switzerland through its people, landscapes and stories.",
   moreEyebrow: "How we see Switzerland",
   moreQuote: "Switzerland is more than a destination. It is a country best understood through its landscapes, its people and the stories that connect them.",
-  moreBody: ["Stimulus is a network of people creating extraordinary journeys through Switzerland.", "Every journey is shaped so you experience the country through its people, its landscapes and its rhythm."],
+  moreBody: ["Stimulus is a network of people shaping journeys through Switzerland from within.", "Every journey is shaped so you experience the country through its people, its landscapes and its rhythm."],
   journeysEyebrow: "Curated journeys",
   journeysTitle: ["Curated journeys for", "every way of travelling"],
   journeysLead: "Explorer, Boutique, Signature — three ways to experience Switzerland.",

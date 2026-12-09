@@ -46,15 +46,14 @@ function JourneysPage({ c, onNav, season = "summer", onSeason }) {
 }
 
 const ABOUT_STEPS = [
-  ["01", "We go there.", "We experience the places, routes and connections ourselves before they enter a journey."],
+  ["01", "We go there.", "We experience the places, routes and connections ourselves before they become part of a journey."],
   ["02", "We build the right network.", "Guides, hosts, makers, hoteliers, chefs and specialists bring local knowledge, context and access."],
   ["03", "We connect the journey.", "Stimulus brings everything together \u2014 route, rhythm, stays, people and experiences \u2014 around the traveller."]
 ];
 
 const FOUNDER_STORY = [
-  "Switzerland was part of my life before it was part of my work. My mother is Swiss, I went to the Swiss School in Barcelona, and holidays meant my grandparents\u2019 farm. At twenty I spent my first winter in Grindelwald. Since then I\u2019ve lived, studied and worked across Grindelwald, Andermatt, Zermatt, Lucerne and Basel. Today I live in the Z\u00FCrich region.",
-  "I started out guiding in Barcelona. What held my attention was never the sight itself but everything around it \u2014 the people you meet, the table you sit at, the way a place is entered. I moved from showing places to building experiences, working across travel, hospitality and gastronomy. After guiding in Switzerland, I built Stimulus around the country I know best and the kind of experiences I care most about creating.",
-  "The conviction underneath it is simple: the experience is what matters. That isn\u2019t something one person delivers alone. It takes the guides, hosts, chefs and hoteliers we work with \u2014 Stimulus is how they come together."
+  "Switzerland was part of my life before it was part of my work. My mother is Swiss, I went to the Swiss School in Barcelona, and holidays meant my grandparents\u2019 farm. At twenty I spent my first winter in Grindelwald. Since then I have lived and worked across Switzerland, from Zermatt and Andermatt to Lucerne and Basel. Today I live near Z\u00FCrich.",
+  "I started as a guide in Barcelona, then worked across travel, hospitality and gastronomy, and trained as a sommelier. What held my attention was never the sight itself, but everything around it: the people you meet, the table you sit at, the way a place is entered. Stimulus is where I build that, in the country I know best."
 ];
 
 function AboutFounder() {
@@ -73,7 +72,7 @@ function AboutFounder() {
         React.createElement(Eyebrow, null, "Behind Stimulus"),
         React.createElement("h2", { className: "ab-founder-title" }, "I\u2019m Alex Ruiz."),
         FOUNDER_STORY.map((p, i) => React.createElement("p", { key: i, className: "ab-founder-text" }, p)),
-        React.createElement("p", { className: "ab-founder-note" }, "Your enquiry comes to me. I read it, I reply, and I stay with your journey as it takes shape \u2014 with the network building it alongside me.")))));
+        React.createElement("p", { className: "ab-founder-note" }, "Your enquiry comes directly to Stimulus. I shape the first version of your journey with you and stay close to it as it develops. The guides, hosts, chefs and hoteliers we work with bring it to life on the ground.")))));
 }
 
 function AboutPage({ c, onNav }) {
@@ -82,12 +81,12 @@ function AboutPage({ c, onNav }) {
       React.createElement(Eyebrow, null, "About Stimulus"),
       React.createElement("h1", { className: "ab-open-title" }, "Switzerland, experienced from within"),
       React.createElement(Reveal, { className: "ab-open-grid" },
-        React.createElement("blockquote", { className: "ab-statement" }, "Stimulus is a network of people creating ", React.createElement("em", null, "extraordinary journeys"), " through Switzerland."),
+        React.createElement("blockquote", { className: "ab-statement" }, "Stimulus is a network of people shaping journeys through Switzerland ", React.createElement("em", null, "from within"), "."),
         React.createElement("div", { className: "ab-open-body" },
           React.createElement("p", null, "We design and coordinate every journey ourselves, bringing together places, routes and remarkable people into one coherent experience."))))),
     React.createElement("section", { className: "ab-proof", "data-screen-label": "About \u00B7 Why trust us" }, React.createElement("div", { className: "st-wrap" },
       React.createElement(Eyebrow, null, "How we work"),
-      React.createElement("h2", { className: "ab-proof-title" }, "We go there before we send you there"),
+      React.createElement("h2", { className: "ab-proof-title" }, "We go there before you do."),
       React.createElement("p", { className: "ab-proof-lead" }, "Stimulus learns the country by moving through it \u2014 season by season, and always with the right people alongside us."),
       React.createElement(Reveal, { as: "figure", className: "ab-figure" },
         React.createElement("div", { className: "ab-figure-img" }, React.createElement("img", Object.assign(imgAttrs("assets/about-planning.jpg", 1600, "(max-width: 1200px) 100vw, 1120px"), { alt: "Alex Ruiz planning a route on a Swiss map", loading: "lazy", style: { objectPosition: "50% 42%" } })))),
@@ -101,9 +100,11 @@ function AboutPage({ c, onNav }) {
       React.createElement("h2", { className: "ab-close-title" }, "We connect remarkable people to create remarkable journeys"),
       React.createElement("p", { className: "ab-close-body" }, "We bring together the right places, people and experiences around you."),
       React.createElement("p", { className: "ab-close-line" }, "Curated by us. Shaped around you."),
+      React.createElement("p", { className: "ab-close-ways" }, "Three ways to travel with us: Explorer, Boutique and Signature."),
       React.createElement("div", { className: "ab-cta-row" },
         React.createElement(Button, { variant: "lime", onClick: () => onNav("plan") }, "Plan a journey \u2192"),
-        React.createElement("a", { className: "ab-cta-mail", href: "mailto:" + EMAIL }, EMAIL)))));
+        React.createElement(TextLink, { href: "/journeys", onClick: () => onNav("journeys") }, "Discover our journeys \u2192")),
+      React.createElement("a", { className: "ab-cta-mail", href: "mailto:" + EMAIL }, EMAIL))));
 }
 
 function LegalPage({ d }) {

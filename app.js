@@ -34,7 +34,8 @@ function parsePath(pathname, search) {
   if (m) return { view: "chapter", id: m[1], season: seasonFor("chapter", m[1], season) };
   if (path === "/about") return { view: "about" };
   if (path === "/experiences") { const x = (sp.get("experience") || "").toLowerCase(); return { view: "experiences", id: EXPERIENCES.some(e => e.id === x) ? x : "" }; }
-  if (path === "/experiences/swiss-wine-cheese") return { view: "experience", id: "swiss-wine-cheese" };
+  const xm = path.match(/^\/experiences\/([a-z-]+)$/);
+  if (xm && EXPERIENCES.some(e => e.id === xm[1])) return { view: "experience", id: xm[1] };
   if (path === "/contact") return { view: "contact" };
   if (path === "/legal-notice") return { view: "legal" };
   if (path === "/privacy") return { view: "privacy" };
@@ -45,7 +46,7 @@ function parsePath(pathname, search) {
   return { view: "home" };
 }
 const META = {
-  home: ["Stimulus Trips — Journeys through Switzerland", "Stimulus is a network of people creating extraordinary journeys through Switzerland. Curated by us. Shaped around you.", "assets/signature-hero.jpg"],
+  home: ["Stimulus Trips — Journeys through Switzerland", "Stimulus is a network of people shaping journeys through Switzerland from within. Curated by us. Shaped around you.", "assets/signature-hero.jpg"],
   journeys: ["Journeys — Explorer, Boutique, Signature | Stimulus Trips", "Three ways to experience Switzerland: Explorer, Boutique and Signature. Every journey is shaped around you.", "assets/chapter-explorer.jpg"],
   explorer: ["Explorer — Discover Switzerland through movement | Stimulus Trips", "Eight days from Lake Lucerne to the Lauterbrunnen valley, by rail, boat, e-bike and on foot. The route is fixed. The intensity is not.", "assets/chapter-explorer.jpg"],
   boutique: ["Boutique — Fewer places. More depth. | Stimulus Trips", "Eight days with two nights each in Appenzell, on Lake Lucerne and in Zermatt, and a last night in Zürich. Stay longer. Look closer.", "assets/hero-photo.jpg"],
@@ -82,7 +83,7 @@ function App() {
   const view = route.view;
   React.useEffect(() => {
     const key = view === "chapter" ? route.id : view;
-    const m = META[key] || META.home;
+    const m = (view === "experience" && expMeta(route.id)) || META[key] || META.home;
     document.title = m[0];
     setMeta('meta[name="description"]', "content", m[1]);
     setMeta('meta[property="og:title"]', "content", m[0]);
@@ -104,7 +105,7 @@ function App() {
       view === "chapter" && React.createElement(ChapterPage, { id: route.id, onNav: nav, season: route.season || "summer" }),
       view === "about" && React.createElement(AboutPage, { c: COPY, onNav: nav }),
       view === "experiences" && React.createElement(ExperiencesPage, { onNav: nav, preset: route.id }),
-      view === "experience" && React.createElement(ExperienceDetailPage, { onNav: nav }),
+      view === "experience" && React.createElement(ExperienceDetailPage, { onNav: nav, id: route.id }),
       view === "contact" && React.createElement(ContactPage, { c: COPY, onNav: nav }),
       view === "legal" && React.createElement(LegalPage, { d: LEGAL.notice }),
       view === "privacy" && React.createElement(LegalPage, { d: LEGAL.privacy }),
