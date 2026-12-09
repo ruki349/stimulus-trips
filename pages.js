@@ -25,29 +25,30 @@ function PlanPage({ c, journey, season }) {
       React.createElement(PlanForm, { journey, season, sent, onSent: () => setSent(true) })));
 }
 
-/* Seasonal photo band on /journeys: changes with the Summer / Winter switch. */
+/* /journeys hero: seasonal photo behind the intro text; changes with the Summer / Winter switch. */
 const JOURNEYS_BAND = {
-  summer: { src: "assets/signature-summer-hero.jpg", alt: "A red train passing a mountain lake in summer", pos: "50% 82%" },
-  winter: { src: "assets/journeys-winter-matterhorn.jpg", alt: "The Matterhorn in evening light above Zermatt", pos: "50% 52%" }
+  summer: { src: "assets/signature-summer-hero.jpg", alt: "A red train passing a mountain lake in summer", pos: "50% 75%" },
+  winter: { src: "assets/journeys-winter-matterhorn.jpg", alt: "The Matterhorn in evening light above Zermatt", pos: "50% 40%" }
 };
-function JourneysBand({ season }) {
-  const b = JOURNEYS_BAND[season] || JOURNEYS_BAND.summer;
-  return React.createElement("figure", { className: "st-jband" },
-    React.createElement("img", Object.assign(imgAttrs(b.src, 2000, "(max-width: 1200px) 100vw, 1120px"), { key: b.src, alt: b.alt, style: { objectPosition: b.pos } })));
-}
 
 function JourneysIntro({ c, season, onSeason }) {
   const base = SEASONS.find(x => x.id === season) || SEASONS[0];
   const alt = season === "winter" && (WINTER_MODE === "on-request" ? WINTER_ALT.onRequest : WINTER_MODE === "signature-only" ? WINTER_ALT.signatureOnly : null);
   const s = alt ? Object.assign({}, base, alt) : base;
-  return React.createElement("section", { className: "st-jintro" }, React.createElement("div", { className: "st-wrap st-jintro-in" },
-    React.createElement(Reveal, { className: "st-section-head", style: { maxWidth: 820 } },
-      React.createElement(Eyebrow, null, "Curated journeys"),
-      React.createElement("h1", { className: "st-section-title" }, s.title),
-      React.createElement("p", { className: "st-lead", style: { maxWidth: 620 } }, s.lead),
-      React.createElement("p", { className: "st-principle" }, c.journeysPrinciple)),
-    React.createElement(JourneysBand, { season }),
-    WINTER_MODE !== "hidden" && React.createElement(SeasonSwitch, { season, onSeason })));
+  const b = JOURNEYS_BAND[season] || JOURNEYS_BAND.summer;
+  return React.createElement(React.Fragment, null,
+    React.createElement("section", { className: "st-jhero", "data-screen-label": "Journeys \u00B7 Intro" },
+      React.createElement("div", { className: "st-jhero-photo" },
+        React.createElement("img", Object.assign(imgAttrs(b.src, 2000, "100vw"), { key: b.src, alt: b.alt, fetchpriority: "high", style: { objectPosition: b.pos } }))),
+      React.createElement("div", { className: "st-jhero-scrim" }),
+      React.createElement("div", { className: "st-wrap st-jhero-in" },
+        React.createElement("div", { className: "st-section-head", style: { maxWidth: 820 } },
+          React.createElement(Eyebrow, null, "Curated journeys"),
+          React.createElement("h1", { className: "st-section-title" }, s.title),
+          React.createElement("p", { className: "st-lead", style: { maxWidth: 620 } }, s.lead),
+          React.createElement("p", { className: "st-principle" }, c.journeysPrinciple)))),
+    WINTER_MODE !== "hidden" && React.createElement("section", { className: "st-jintro" }, React.createElement("div", { className: "st-wrap st-jintro-in" },
+      React.createElement(SeasonSwitch, { season, onSeason }))));
 }
 
 function JourneysPage({ c, onNav, season = "summer", onSeason }) {

@@ -817,9 +817,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .ab-close-ways + .ab-cta-row { gap: 22px; }
 }
 
-/* /journeys seasonal photo band */
-.st-jband { margin: clamp(32px,4vw,48px) 0 0; width: 100%; height: clamp(200px, 30vw, 420px); border-radius: var(--r-lg); overflow: hidden; background: var(--line); }
-.st-jband img { width: 100%; height: 100%; object-fit: cover; display: block; animation: st-jband-in 320ms ease-out both; }
-@keyframes st-jband-in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .st-jband img { animation: none; } }
-@media (max-width: 560px) { .st-jband { height: 220px; } }
+/* /journeys hero: photo behind the intro text */
+.st-jhero { position: relative; overflow: hidden; display: flex; align-items: flex-end; min-height: clamp(520px, 72vh, 720px); background: var(--espresso); }
+.st-jhero-photo { position: absolute; inset: 0; }
+.st-jhero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; animation: st-jhero-in 360ms ease-out both; }
+@keyframes st-jhero-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .st-jhero-photo img { animation: none; } }
+.st-jhero-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(26,23,20,0.78) 0%, rgba(26,23,20,0.55) 38%, rgba(26,23,20,0.18) 70%, rgba(26,23,20,0.08) 100%); }
+.st-jhero-in { position: relative; z-index: 2; width: 100%; padding-top: clamp(96px, 12vw, 140px); padding-bottom: clamp(40px, 6vw, 72px); }
+.st-jhero .st-eyebrow { color: rgba(246,241,232,0.78); }
+.st-jhero .st-section-title { color: var(--paper); }
+.st-jhero .st-lead { color: rgba(246,241,232,0.9); }
+.st-jhero .st-principle { color: var(--paper); }
+.st-jhero + .st-jintro { padding-top: clamp(28px, 4vw, 44px); }
+.st-jhero + .st-jintro .st-season { margin-top: 0; }
+@media (max-width: 560px) { .st-jhero { min-height: 560px; } }
