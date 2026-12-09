@@ -816,3 +816,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .st-footer { padding-bottom: calc(32px + 72px + env(safe-area-inset-bottom)); }
   .ab-close-ways + .ab-cta-row { gap: 22px; }
 }
+
+/* /journeys seasonal photo band */
+.st-jband { margin: clamp(32px,4vw,48px) 0 0; width: 100%; height: clamp(200px, 30vw, 420px); border-radius: var(--r-lg); overflow: hidden; background: var(--line); }
+.st-jband img { width: 100%; height: 100%; object-fit: cover; display: block; animation: st-jband-in 320ms ease-out both; }
+@keyframes st-jband-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .st-jband img { animation: none; } }
+@media (max-width: 560px) { .st-jband { height: 220px; } }
