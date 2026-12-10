@@ -8,7 +8,7 @@ const EXPERIENCES = [
   { id: "chef-series", label: "Zurich · Evening", name: "The Chef Series",
     line: "Every edition, one chef opens their city. Then we sit down at their table.",
     meta: "By edition · First edition spring 2027",
-    photo: "Photograph to come: a chef at work, kitchen seen from within." },
+    photo: "Photograph to come: a chef at work, kitchen seen from within.", img: "assets/exp/chef-series-card.jpg", alt: "A chef's hands finishing a plate in a Zurich kitchen before dinner service.", cardOnly: true },
   { id: "lucerne-rigi", label: "From Zurich · Full day", name: "Lucerne & Rigi",
     line: "Arrive by water, leave by rail. A day on the lake that ends above it.",
     meta: "Private · April to October",
@@ -263,7 +263,7 @@ function ExperienceDetailPage({ onNav, id }) {
   const d = DETAILS[e.id];
   const toPlan = () => onNav("experiences", e.id);
   return React.createElement(React.Fragment, null,
-    React.createElement(ExpPhoto, { text: e.photo, img: e.img, alt: e.alt, className: "ex-detail-ph", maxW: 1600, sizes: "100vw" }),
+    React.createElement(ExpPhoto, { text: e.photo, img: e.cardOnly ? null : e.img, alt: e.alt, className: "ex-detail-ph", maxW: 1600, sizes: "100vw" }),
     React.createElement("section", { className: "ex-detail" }, React.createElement("div", { className: "st-wrap ex-detail-in" },
       React.createElement("div", { className: "ex-detail-main" },
         React.createElement("a", { className: "ex-lbl ex-fg2 ex-crumb", href: "/experiences", onClick: ev => { ev.preventDefault(); onNav("experiences"); } }, "Experiences / " + e.label),
