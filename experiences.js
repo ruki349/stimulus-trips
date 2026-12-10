@@ -233,7 +233,7 @@ function ExperiencesPage({ onNav, preset }) {
   return React.createElement(React.Fragment, null,
     React.createElement("section", { className: "ex-hero has-photo" },
       React.createElement("div", { className: "ex-hero-photo" },
-        React.createElement("img", Object.assign(imgAttrs("assets/experiences-hero-fondue.jpg", 1440, "100vw"), { alt: "Fondue and white wine at a window table in Zurich", fetchpriority: "high" }))),
+        React.createElement("img", Object.assign(imgAttrs("assets/experiences-hero-fondue-temp.jpg", 1536, "100vw"), { alt: "Fondue and white wine on a mountain terrace", fetchpriority: "high" }))),
       React.createElement("div", { className: "ex-hero-scrim" }),
       React.createElement("div", { className: "st-wrap ex-hero-in" },
       React.createElement("p", { className: "ex-lbl ex-on-dark-65" }, "Day experiences · Zurich and beyond"),
