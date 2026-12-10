@@ -262,7 +262,6 @@ function ExperienceDetailPage({ onNav, id }) {
   const e = expById(id) || EXPERIENCES[0];
   const d = DETAILS[e.id];
   const toPlan = () => onNav("experiences", e.id);
-  const toList = () => { onNav("home"); setTimeout(() => { const el = document.getElementById("chef-series"); el && el.scrollIntoView({ behavior: "smooth" }); }, 400); };
   return React.createElement(React.Fragment, null,
     React.createElement(ExpPhoto, { text: e.photo, img: e.img, alt: e.alt, className: "ex-detail-ph", maxW: 1600, sizes: "100vw" }),
     React.createElement("section", { className: "ex-detail" }, React.createElement("div", { className: "st-wrap ex-detail-in" },
@@ -280,7 +279,7 @@ function ExperienceDetailPage({ onNav, id }) {
           React.createElement("dt", null, k), React.createElement("dd", null, v)))),
         React.createElement("p", { className: "ex-facts-note" }, d.note || "Price and availability on request. We come back to you personally within 24 hours."),
         React.createElement("div", null, d.waitlist
-          ? React.createElement(Button, { variant: "lime", onClick: toList }, "Join the list →")
+          ? React.createElement(Button, { variant: "lime", onClick: toPlan }, "Join the list →")
           : React.createElement(Button, { variant: "lime", onClick: toPlan }, "Plan this day →")),
         React.createElement("a", { className: "st-tlink ex-back", href: "/experiences", onClick: ev => { ev.preventDefault(); onNav("experiences"); } }, "All experiences")))));
 }

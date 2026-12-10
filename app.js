@@ -120,7 +120,6 @@ function App() {
       view === "plan" && React.createElement(PlanPage, { c: COPY, journey: route.id, season: route.season })),
     React.createElement(Footer, { onNav: nav }),
     React.createElement(WhatsAppFab, null),
-    React.createElement(ChefNotice, { view, onNav: nav }),
     React.createElement(TweaksPanel, { title: "Tweaks" },
       React.createElement(TweakSection, { label: "Typography" }),
       React.createElement(TweakRadio, { label: "Display scale", value: t.scale, options: ["Compact", "Editorial", "Grand"], onChange: v => setTweak("scale", v) })));
